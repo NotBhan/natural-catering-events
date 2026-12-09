@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 const { assertContentBuildSchema, ContentBuildSchemaError } = await import('../src/core/content/d1-schema-check');
-const { resolveSyncConfig } = await import('../scripts/sync-content');
+const { resolveSyncConfig, isVercelBuildEnv } = await import('../scripts/sync-content');
 
 const buildEnv = {
   BUILD_TARGET: 'vercel',
@@ -50,6 +50,39 @@ test('local Vercel-shaped verification may explicitly force the local D1', () =>
     CLOUDFLARE_API_TOKEN: 'local-token',
   });
   assert.equal(result.config?.databaseId, 'local-db');
+});
+
+test('a real Vercel build ignores D1_LOCAL and requires build D1 credentials', () => {
+  assert.equal(isVercelBuildEnv({ BUILD_TARGET: 'vercel', D1_LOCAL: '1' }), false);
+  assert.equal(isVercelBuildEnv({ VERCEL: '1', D1_LOCAL: '1' }), true);
+
+  const result = resolveSyncConfig({
+    VERCEL: '1',
+    D1_LOCAL: '1',
+    CLOUDFLARE_ACCOUNT_ID: 'production-account',
+    CLOUDFLARE_DATABASE_ID: 'production-db',
+    CLOUDFLARE_API_TOKEN: 'production-token',
+  });
+  assert.equal(result.config, null);
+  assert.deepEqual(result.missing, [
+    'CONTENT_BUILD_D1_ACCOUNT_ID',
+    'CONTENT_BUILD_D1_DATABASE_ID',
+    'CONTENT_BUILD_D1_API_TOKEN',
+  ]);
+  assert.match(result.reason ?? '', /dedicated isolated build-time D1/i);
+});
+
+test('a real Vercel build uses build D1 credentials even when D1_LOCAL is set', () => {
+  const result = resolveSyncConfig({
+    ...buildEnv,
+    VERCEL: '1',
+    D1_LOCAL: '1',
+    CLOUDFLARE_ACCOUNT_ID: 'production-account',
+    CLOUDFLARE_DATABASE_ID: 'production-db',
+    CLOUDFLARE_API_TOKEN: 'production-token',
+  });
+  assert.equal(result.missing.length, 0);
+  assert.equal(result.config?.databaseId, 'build-db');
 });
 
 test('schema preflight fails before catalogue reads when menu_items.sort is missing', async () => {

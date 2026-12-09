@@ -40,6 +40,12 @@ export interface D1ClientConfig {
   apiToken?: string;
   localDbPath?: string;
   timeoutMs?: number;
+  /**
+   * Forces the remote client when credentials are supplied, even if D1_LOCAL=1.
+   * Used by the Vercel content build so a stray D1_LOCAL cannot silently
+   * generate a snapshot from an empty local SQLite file.
+   */
+  requireRemote?: boolean;
 }
 
 export class D1Client {
@@ -74,8 +80,9 @@ export class D1Client {
 
     // D1_LOCAL=1 forces the SQLite fallback for tests and offline work. It is
     // ignored in production: the guard below still throws when the fallback is
-    // requested without an explicit localDbPath there.
-    const forceLocal = (process.env.D1_LOCAL ?? '') === '1';
+    // requested without an explicit localDbPath there. Explicit remote
+    // credentials win over D1_LOCAL when the caller sets requireRemote.
+    const forceLocal = (process.env.D1_LOCAL ?? '') === '1' && !config?.requireRemote;
 
     const hasCredentials = Boolean(this.accountId && this.databaseId && this.apiToken);
     if (hasCredentials) {

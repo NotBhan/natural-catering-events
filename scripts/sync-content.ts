@@ -39,6 +39,15 @@ export interface SyncConfigResult {
 }
 
 /**
+ * True for a real Vercel build. BUILD_TARGET=vercel with D1_LOCAL=1 is a
+ * deliberate local verification shape and is not treated as a remote build.
+ */
+export function isVercelBuildEnv(env: Record<string, string | undefined> = process.env): boolean {
+  const vercelRuntime = env.VERCEL === '1' || Boolean(env.VERCEL_ENV);
+  return vercelRuntime || (env.BUILD_TARGET === 'vercel' && env.D1_LOCAL !== '1');
+}
+
+/**
  * Resolves the D1 credentials used by `npm run sync:content`. Pure so the
  * missing-credential path is covered by tests without touching the network.
  *
@@ -49,9 +58,7 @@ export interface SyncConfigResult {
 export function resolveSyncConfig(
   env: Record<string, string | undefined> = process.env,
 ): SyncConfigResult {
-  const isVercelBuild =
-    env.D1_LOCAL !== '1' &&
-    (env.BUILD_TARGET === 'vercel' || env.VERCEL === '1' || Boolean(env.VERCEL_ENV));
+  const isVercelBuild = isVercelBuildEnv(env);
   const buildValues = BUILD_ENV.map((key) => (env[key] ?? '').trim());
   const hasAnyBuildConfig = buildValues.some(Boolean);
   const hasBuildConfig = buildValues.every(Boolean);
@@ -135,21 +142,30 @@ async function main(): Promise<void> {
     return;
   }
 
+  const isVercelBuild = isVercelBuildEnv(process.env);
   const client = new D1Client({
     accountId: config.accountId,
     databaseId: config.databaseId,
     apiToken: config.apiToken,
     timeoutMs: config.timeoutMs,
+    requireRemote: isVercelBuild,
   });
+
+  if (isVercelBuild && client.getLocalDbPath()) {
+    console.error(
+      '[sync:content] Refusing to generate a content snapshot from local SQLite during a Vercel build. ' +
+        'Remove D1_LOCAL from the Vercel environment (Production and Preview) and set CONTENT_BUILD_D1_ACCOUNT_ID, ' +
+        'CONTENT_BUILD_D1_DATABASE_ID and CONTENT_BUILD_D1_API_TOKEN to the isolated build D1.',
+    );
+    process.exitCode = 1;
+    return;
+  }
 
   const identity = client.getLocalDbPath()
     ? `local SQLite (${client.getLocalDbPath()})`
     : `Cloudflare D1 ${config.databaseId}`;
   console.log(`[sync:content] Content source: ${identity}`);
   await assertContentBuildSchema(client, identity);
-  const isVercelBuild =
-    process.env.D1_LOCAL !== '1' &&
-    (process.env.BUILD_TARGET === 'vercel' || process.env.VERCEL === '1' || Boolean(process.env.VERCEL_ENV));
   await assertContentSyncStateReady(client, identity, { isVercelBuild });
 
   const manifest = await syncContent({ fetcher: client, outputDir: config.outputDir, log: console.log });
