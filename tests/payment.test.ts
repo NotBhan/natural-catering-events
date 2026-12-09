@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import { registerHooks } from 'node:module';
 import { after, test } from 'node:test';
@@ -58,8 +58,8 @@ async function createTestCustomer(label: string): Promise<number> {
 
 
 test('1. PhonePe Provider - SHA-256 Checksum Calculation & Webhook Decoding', async () => {
-  const merchantId = 'PGTESTPAYUAT';
-  const saltKey = '099eb0cd-02cf-4e2a-8aca-3e6c6aff0399';
+  const merchantId = 'TESTMERCHANT';
+  const saltKey = randomUUID();
   const saltIndex = '1';
 
   const provider = new PhonePeProvider({
@@ -136,6 +136,26 @@ test('1. PhonePe Provider - SHA-256 Checksum Calculation & Webhook Decoding', as
     rawBody: rawCallbackString,
   });
   assert.equal(invalidChecksumResult.isValid, false, 'Invalid checksum must be rejected');
+});
+
+test('1b. PhonePe Webhook - refuses verification when the salt key is not configured', async () => {
+  const provider = new PhonePeProvider({
+    merchantId: 'TESTMERCHANT',
+    saltKey: '',
+    saltIndex: '1',
+    environment: 'sandbox',
+  });
+
+  const response = Buffer.from(JSON.stringify({ success: true })).toString('base64');
+  const emptySecretChecksum = `${createHash('sha256').update(response).digest('hex')}###1`;
+
+  const result = await provider.verifyWebhook({
+    headers: { 'x-verify': emptySecretChecksum },
+    rawBody: JSON.stringify({ response }),
+  });
+
+  assert.equal(result.isValid, false, 'An unconfigured salt key must reject webhook verification');
+  assert.match(result.errorMessage ?? '', /not configured/i);
 });
 
 test('2. Booking Financial Lifecycle - Advances, Partials, Balance & Overpayment Prevention', async () => {

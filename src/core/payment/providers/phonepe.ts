@@ -278,6 +278,17 @@ export class PhonePeProvider implements PaymentProvider {
    * Verify PhonePe Webhook callback (X-VERIFY checksum + decoded base64 payload)
    */
   public async verifyWebhook(params: WebhookVerificationParams): Promise<WebhookEventResult> {
+    if (!this.isConfigured()) {
+      return {
+        isValid: false,
+        provider: 'phonepe',
+        eventId: '',
+        eventType: 'unknown',
+        rawPayload: {},
+        errorMessage: 'PhonePe gateway credentials are not configured; refusing webhook verification.',
+      };
+    }
+
     const xVerify =
       params.headers['x-verify'] ||
       params.headers['X-VERIFY'] ||
