@@ -23,15 +23,15 @@ async function mapSuggestions(query: string): Promise<VenueSuggestion[]> {
   try {
     const endpoint = new URL('https://photon.komoot.io/api/');
     endpoint.searchParams.set('q', `${query} Ranchi Jharkhand`);
-    endpoint.searchParams.set('lat', '23.3441');
-    endpoint.searchParams.set('lon', '85.3096');
+    endpoint.searchParams.set('lat', '23.3542749');
+    endpoint.searchParams.set('lon', '85.3427017');
     endpoint.searchParams.set('limit', '8');
     endpoint.searchParams.set('lang', 'en');
 
     const response = await fetch(endpoint, {
       headers: {
         accept: 'application/json',
-        'user-agent': 'EventPointRanchi/1.0 (https://eventpointranchi.com; planning map search)',
+        'user-agent': 'EventPointRanchi/1.0 (https://naturalcateringevents.com; planning map search)',
       },
       signal: AbortSignal.timeout(2500),
     });

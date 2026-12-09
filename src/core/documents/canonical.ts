@@ -289,7 +289,7 @@ export interface QuotationDocumentInput {
 export function buildQuotationDocument(
   input: QuotationDocumentInput,
   business: CanonicalBusinessInfo = {
-    name: 'Event Point Ranchi',
+    name: 'Natural Catering & Events',
     phone: '',
     email: '',
     address: 'Ranchi, Jharkhand',

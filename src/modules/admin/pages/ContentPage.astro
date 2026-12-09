@@ -285,11 +285,11 @@ const activeTabGroup = contentTabGroups.find((group) => group.tabs.some((tab) =>
             <div class="admin-grid-2">
               <div class="field">
                 <label for="brand_name">Brand Name <span class="text-danger">*</span></label>
-                <input class="input" id="brand_name" name="name" value={siteSettings?.name ?? 'Event Point Ranchi'} required />
+                <input class="input" id="brand_name" name="name" value={siteSettings?.name ?? 'Natural Catering & Events'} required />
               </div>
               <div class="field">
                 <label for="brand_tagline">Tagline</label>
-                <input class="input" id="brand_tagline" name="tagline" value={siteSettings?.tagline ?? 'Premier Wedding & Event Decorators in Ranchi'} />
+                <input class="input" id="brand_tagline" name="tagline" value={siteSettings?.tagline ?? 'Catering, Wedding Planning & Complete Event Services in Ranchi'} />
               </div>
             </div>
 
@@ -301,34 +301,34 @@ const activeTabGroup = contentTabGroups.find((group) => group.tabs.some((tab) =>
             <div class="admin-grid-3">
               <div class="field">
                 <label for="brand_phone">Phone / Booking Call</label>
-                <input class="input" id="brand_phone" name="phone" value={siteSettings?.phone ?? '+91 94311 07577'} placeholder="+91 94311 07577" />
+                <input class="input" id="brand_phone" name="phone" value={siteSettings?.phone ?? '+91 91227 73406'} placeholder="+91 91227 73406" />
               </div>
               <div class="field">
                 <label for="brand_whatsapp">WhatsApp Direct Number</label>
-                <input class="input" id="brand_whatsapp" name="whatsapp" value={siteSettings?.whatsapp ?? '919431107577'} placeholder="919431107577" />
+                <input class="input" id="brand_whatsapp" name="whatsapp" value={siteSettings?.whatsapp ?? '919122773406'} placeholder="919122773406" />
                 <span class="text-xs text-muted">Country code + number without plus or spaces</span>
               </div>
               <div class="field">
                 <label for="brand_email">Email Address</label>
-                <input class="input" id="brand_email" name="email" type="email" value={siteSettings?.email ?? 'contact@eventpoint.in'} placeholder="contact@eventpoint.in" />
+                <input class="input" id="brand_email" name="email" type="email" value={siteSettings?.email ?? 'naturalcateringevents@gmail.com'} placeholder="naturalcateringevents@gmail.com" />
               </div>
             </div>
 
             <div class="admin-grid-2">
               <div class="field">
                 <label for="brand_address">Primary Registered Office Address</label>
-                <textarea class="textarea" id="brand_address" name="address" rows="2" placeholder="Office address...">{siteSettings?.address ?? 'Main Road, Ranchi, Jharkhand 834001'}</textarea>
+                <textarea class="textarea" id="brand_address" name="address" rows="2" placeholder="Office address...">{siteSettings?.address ?? 'Dhumsa Toli, Upper Chutia, Ranchi, Jharkhand 834001'}</textarea>
               </div>
               <div class="field">
                 <label for="brand_venue_address">Venue / Warehouse Address</label>
-                <textarea class="textarea" id="brand_venue_address" name="venue_address" rows="2" placeholder="Warehouse address...">{siteSettings?.venue_address ?? 'Tatisilwai Industrial Area, Ranchi, Jharkhand 835103'}</textarea>
+                <textarea class="textarea" id="brand_venue_address" name="venue_address" rows="2" placeholder="Warehouse address...">{siteSettings?.venue_address ?? 'Upper Chutia, Ranchi, Jharkhand 834001, India'}</textarea>
               </div>
             </div>
 
             <div class="admin-grid-2">
               <div class="field">
-                <label for="brand_business_hours">Opening / Studio Visiting Hours</label>
-                <input class="input" id="brand_business_hours" name="business_hours" value={siteSettings?.business_hours ?? 'Monday – Sunday: 9:00 AM – 8:00 PM IST'} placeholder="e.g. Daily, 9:00 AM – 8:00 PM IST" />
+                <label for="brand_business_hours">Opening / Office Visiting Hours</label>
+                <input class="input" id="brand_business_hours" name="business_hours" value={siteSettings?.business_hours ?? 'Monday – Sunday: 9:00 AM – 10:00 PM IST'} placeholder="e.g. Daily, 9:00 AM – 10:00 PM IST" />
               </div>
               <div class="field">
                 <label for="brand_announcement">Header Announcement Bar Text</label>
@@ -339,22 +339,22 @@ const activeTabGroup = contentTabGroups.find((group) => group.tabs.some((tab) =>
             <div class="admin-grid-3">
               <div class="field">
                 <label for="brand_maps_url">Google Maps URL</label>
-                <input class="input" id="brand_maps_url" name="google_maps_url" value={siteSettings?.google_maps_url ?? 'https://maps.google.com/?q=Event+Point+Ranchi'} placeholder="https://maps.google.com/?q=..." />
+                <input class="input" id="brand_maps_url" name="google_maps_url" value={siteSettings?.google_maps_url ?? 'https://maps.google.com/?q=23.3542749,85.3427017'} placeholder="https://maps.google.com/?q=..." />
               </div>
               <div class="field">
                 <label for="brand_lat">Latitude (-90 to 90)</label>
-                <input class="input" id="brand_lat" name="latitude" type="number" step="any" min="-90" max="90" value={siteSettings?.latitude ?? '23.3441'} placeholder="23.3441" />
+                <input class="input" id="brand_lat" name="latitude" type="number" step="any" min="-90" max="90" value={siteSettings?.latitude ?? '23.3542749'} placeholder="23.3542749" />
               </div>
               <div class="field">
                 <label for="brand_lon">Longitude (-180 to 180)</label>
-                <input class="input" id="brand_lon" name="longitude" type="number" step="any" min="-180" max="180" value={siteSettings?.longitude ?? '85.3096'} placeholder="85.3096" />
+                <input class="input" id="brand_lon" name="longitude" type="number" step="any" min="-180" max="180" value={siteSettings?.longitude ?? '85.3427017'} placeholder="85.3427017" />
               </div>
             </div>
 
             <div class="field" style="margin-top:-6px;">
               <a
                 id="brandMapPreviewLink"
-                href={siteSettings?.google_maps_url || (siteSettings?.latitude && siteSettings?.longitude ? `https://maps.google.com/?q=${siteSettings.latitude},${siteSettings.longitude}` : 'https://maps.google.com/?q=Event+Point+Ranchi')}
+                href={siteSettings?.google_maps_url || (siteSettings?.latitude && siteSettings?.longitude ? `https://maps.google.com/?q=${siteSettings.latitude},${siteSettings.longitude}` : 'https://maps.google.com/?q=23.3542749,85.3427017')}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="text-xs"
@@ -366,7 +366,7 @@ const activeTabGroup = contentTabGroups.find((group) => group.tabs.some((tab) =>
 
             <div class="field">
               <label for="brand_footer_text">Custom Footer Text / Copyright Notice</label>
-              <input class="input" id="brand_footer_text" name="footer_text" value={siteSettings?.footer_text ?? ''} placeholder="e.g. © 2026 Event Point Ranchi. All rights reserved." />
+              <input class="input" id="brand_footer_text" name="footer_text" value={siteSettings?.footer_text ?? ''} placeholder="e.g. © 2026 Natural Catering & Events. All rights reserved." />
             </div>
 
             <div class="field-checkbox">
@@ -380,15 +380,15 @@ const activeTabGroup = contentTabGroups.find((group) => group.tabs.some((tab) =>
               <div class="field">
                 <label for="brand_primary_color">Primary Brand Color</label>
                 <div style="display:flex;gap:8px;align-items:center;">
-                  <input type="color" value={siteSettings?.primary_color || '#721224'} oninput="this.nextElementSibling.value=this.value" style="width:42px;height:38px;padding:2px;border-radius:6px;border:1px solid var(--line);cursor:pointer;" />
-                  <input class="input" id="brand_primary_color" name="primary_color" value={siteSettings?.primary_color || '#721224'} />
+                  <input type="color" value={siteSettings?.primary_color || '#c2410c'} oninput="this.nextElementSibling.value=this.value" style="width:42px;height:38px;padding:2px;border-radius:6px;border:1px solid var(--line);cursor:pointer;" />
+                  <input class="input" id="brand_primary_color" name="primary_color" value={siteSettings?.primary_color || '#c2410c'} />
                 </div>
               </div>
               <div class="field">
                 <label for="brand_gold_color">Gold Accent Color</label>
                 <div style="display:flex;gap:8px;align-items:center;">
-                  <input type="color" value={siteSettings?.gold_bright || '#e0b868'} oninput="this.nextElementSibling.value=this.value" style="width:42px;height:38px;padding:2px;border-radius:6px;border:1px solid var(--line);cursor:pointer;" />
-                  <input class="input" id="brand_gold_color" name="gold_bright" value={siteSettings?.gold_bright || '#e0b868'} />
+                  <input type="color" value={siteSettings?.gold_bright || '#f59e0b'} oninput="this.nextElementSibling.value=this.value" style="width:42px;height:38px;padding:2px;border-radius:6px;border:1px solid var(--line);cursor:pointer;" />
+                  <input class="input" id="brand_gold_color" name="gold_bright" value={siteSettings?.gold_bright || '#f59e0b'} />
                 </div>
               </div>
             </div>
@@ -442,7 +442,7 @@ const activeTabGroup = contentTabGroups.find((group) => group.tabs.some((tab) =>
                       <div class="admin-grid-2">
                         <div class="field">
                           <label>Location / Showroom Name</label>
-                          <input class="input" name="location_name" value={m.location_name ?? ''} placeholder="e.g. Main Wedding Setup Studio / Morabadi Grounds" />
+                          <input class="input" name="location_name" value={m.location_name ?? ''} placeholder="e.g. Natural Catering Office / Morabadi Grounds" />
                         </div>
                         <div class="field">
                           <label>Physical Address</label>
@@ -453,11 +453,11 @@ const activeTabGroup = contentTabGroups.find((group) => group.tabs.some((tab) =>
                       <div class="admin-grid-4" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
                         <div class="field">
                           <label>Latitude (-90 to 90)</label>
-                          <input class="input" name="latitude" type="number" step="any" min="-90" max="90" value={m.latitude ?? ''} placeholder="23.3441" />
+                          <input class="input" name="latitude" type="number" step="any" min="-90" max="90" value={m.latitude ?? ''} placeholder="23.3542749" />
                         </div>
                         <div class="field">
                           <label>Longitude (-180 to 180)</label>
-                          <input class="input" name="longitude" type="number" step="any" min="-180" max="180" value={m.longitude ?? ''} placeholder="85.3096" />
+                          <input class="input" name="longitude" type="number" step="any" min="-180" max="180" value={m.longitude ?? ''} placeholder="85.3427017" />
                         </div>
                         <div class="field">
                           <label>Google Maps URL</label>
@@ -681,7 +681,7 @@ const activeTabGroup = contentTabGroups.find((group) => group.tabs.some((tab) =>
                     </div>
                     <div class="field">
                       <label>Canonical URL</label>
-                      <input class="input" name="canonical_url" value={seo.canonical_url} placeholder="https://eventpoint.in/..." />
+                      <input class="input" name="canonical_url" value={seo.canonical_url} placeholder="https://naturalcateringevents.com/..." />
                     </div>
                     <button type="submit" class="btn btn-secondary btn-sm">Update {seo.page_key} SEO</button>
                   </div>
@@ -1378,7 +1378,7 @@ const activeTabGroup = contentTabGroups.find((group) => group.tabs.some((tab) =>
     color: var(--text);
   }
   .studio-tab-btn.active {
-    background: var(--burgundy, #721224);
+    background: var(--burgundy, #c2410c);
     color: #fff;
     font-weight: 600;
   }

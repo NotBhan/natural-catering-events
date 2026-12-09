@@ -126,18 +126,18 @@ export class ReceiptService {
   private defaultBaseUrl: string;
 
   constructor(defaultBaseUrl?: string) {
-    this.defaultBaseUrl = defaultBaseUrl || process.env.PUBLIC_SITE_URL || 'https://eventpointranchi.com';
+    this.defaultBaseUrl = defaultBaseUrl || process.env.PUBLIC_SITE_URL || 'https://naturalcateringevents.com';
   }
 
   public getBusinessInfo() {
     return {
-      brandName: 'Event Point Ranchi',
-      legalName: 'SARVIN Event Management & Hospitality Services',
-      tagline: 'Premier Wedding Mandaps, Stages, Catering & Event Architecture',
-      phone: '+91 98765 43210',
-      email: 'info@eventpointranchi.com',
-      address: 'Near Birsa Chowk, Airport Road, Ranchi, Jharkhand 834002',
-      website: 'https://eventpointranchi.com',
+      brandName: 'Natural Catering & Events',
+      legalName: 'Natural Catering & Events',
+      tagline: 'Catering, Wedding Planning & Complete Event Services in Ranchi',
+      phone: '+91 91227 73406',
+      email: 'naturalcateringevents@gmail.com',
+      address: 'Dhumsa Toli, Upper Chutia, Ranchi, Jharkhand 834001, India',
+      website: 'https://naturalcateringevents.com',
     };
   }
 
@@ -293,7 +293,7 @@ export class ReceiptService {
     const qrImage = await pdfDoc.embedPng(qrPngBuffer);
 
     // Colors
-    const goldColor = rgb(0.78, 0.63, 0.31);       // #C8A251
+    const goldColor = rgb(0.96, 0.62, 0.04);       // #F59E0B
     const navyColor = rgb(0.08, 0.12, 0.22);       // #141F38
     const darkGray = rgb(0.2, 0.23, 0.28);         // #333B47
     const lightGray = rgb(0.45, 0.48, 0.53);       // #737B87
@@ -613,9 +613,9 @@ export class ReceiptService {
     const disclaimerLines = [
       '1. This document serves solely as an advance or booking payment acknowledgement and does not constitute a GST Tax Invoice.',
       '2. Official GST Tax Invoices are generated upon completion of services in accordance with applicable tax statutes.',
-      '3. In case of cancellation or reschedule, refunds are processed per Event Point Ranchi policy within 5-7 working days.',
+      '3. In case of cancellation or reschedule, refunds are processed per the Natural Catering & Events refund policy within 5-7 working days.',
       '4. This is a secure computer-generated receipt authenticated via cryptographic hash; no physical signature is required.',
-      '5. For billing inquiries, quote your receipt number and contact support@eventpointranchi.com.',
+      '5. For billing inquiries, quote your receipt number and contact naturalcateringevents@gmail.com.',
     ];
 
     y -= 14;
@@ -632,7 +632,7 @@ export class ReceiptService {
 
     // Bottom Watermark Footer
     page.drawText(
-      `Generated on ${new Date().toISOString()} | Powered by Event Point Ranchi & PhonePe Payment Infrastructure`,
+      `Generated on ${new Date().toISOString()} | Powered by Natural Catering & Events · PhonePe Payment Infrastructure`,
       {
         x: 40,
         y: 25,

@@ -208,7 +208,7 @@ function ensureAdminUser(db: DatabaseSync): void {
   }
 
   db.prepare(
-    "INSERT INTO users (username, email, password_hash, first_name, role, is_active) VALUES ('admin', 'admin@eventpointranchi.com', ?, 'Administrator', 'developer', 1)",
+    "INSERT INTO users (username, email, password_hash, first_name, role, is_active) VALUES ('admin', 'admin@naturalcateringevents.com', ?, 'Administrator', 'developer', 1)",
   ).run(hashPassword(adminPassword));
 }
 
@@ -244,7 +244,7 @@ function ensureEditorUser(db: DatabaseSync): void {
   }
 
   db.prepare(
-    "INSERT INTO users (username, email, password_hash, first_name, role, is_active) VALUES ('content_editor', 'editor@eventpointranchi.com', ?, 'Content Editor', 'editor', 1)",
+    "INSERT INTO users (username, email, password_hash, first_name, role, is_active) VALUES ('content_editor', 'editor@naturalcateringevents.com', ?, 'Content Editor', 'editor', 1)",
   ).run(hashPassword(editorPassword));
 }
 

@@ -24,7 +24,7 @@ const document = data && settings
       phone: settings.phone,
       email: settings.email,
       address: settings.address,
-      website: 'https://eventpointranchi.com',
+      website: 'https://naturalcateringevents.com',
     })
   : null;
 ---
@@ -32,7 +32,7 @@ const document = data && settings
 {state === 'not-found' || (!data && !state) ? (
   <NotFound />
 ) : state === 'forbidden' ? (
-  <BaseLayout title="Document access restricted | Event Point Ranchi" noCart noDock>
+  <BaseLayout title="Document access restricted | Natural Catering & Events" noCart noDock>
     <section class="section">
       <div class="container">
         <div style="max-width:560px;margin:40px auto;text-align:center;">
@@ -52,7 +52,7 @@ const document = data && settings
     </section>
   </BaseLayout>
 ) : document ? (
-  <BaseLayout title={`${document.documentType} ${document.documentNumber} | Event Point Ranchi`} noCart noDock>
+  <BaseLayout title={`${document.documentType} ${document.documentNumber} | Natural Catering & Events`} noCart noDock>
     <section class="section-sm" style="background:var(--canvas-warm);">
       <div class="container">
         <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;">

@@ -385,7 +385,7 @@ export async function auditExistingImages(): Promise<ImageAuditItem[]> {
 
   // 4. Add framework/UI local assets (explicitly skipped from migration)
   const localUiAssets = [
-    'public/images/event-point-logo.svg',
+    'public/images/natural-catering-logo.svg',
     'public/images/placeholder.jpg',
     'public/images/placeholder.svg',
   ];

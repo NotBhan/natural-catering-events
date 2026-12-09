@@ -45,8 +45,8 @@ const csrf = Astro.locals.csrf;
           </div>
 
           <!-- Aiming Reticle (Visible when scanning) -->
-          <div id="scannerReticle" style="display:none;position:absolute;width:60%;aspect-ratio:1/1;border:2px dashed #c8a251;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,0.45);pointer-events:none;">
-            <div style="position:absolute;top:0;left:0;right:0;height:2px;background:#c8a251;animation:scanLine 2s infinite ease-in-out;"></div>
+          <div id="scannerReticle" style="display:none;position:absolute;width:60%;aspect-ratio:1/1;border:2px dashed #f59e0b;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,0.45);pointer-events:none;">
+            <div style="position:absolute;top:0;left:0;right:0;height:2px;background:#f59e0b;animation:scanLine 2s infinite ease-in-out;"></div>
           </div>
         </div>
 
@@ -454,7 +454,7 @@ const csrf = Astro.locals.csrf;
         resultBadge.className = enq.status === 'confirmed' ? 'badge badge-success' : 'badge badge-gold';
 
         const cleanPhone = enq.customerPhone ? String(enq.customerPhone).replace(/\D/g, '') : '';
-        const whatsappMsg = encodeURIComponent(`Namaste ${enq.customerName}, regarding your Event Point Ranchi enquiry (${enq.referenceCode}) for ${enq.eventType} on ${enq.eventDate}:`);
+        const whatsappMsg = encodeURIComponent(`Namaste ${enq.customerName}, regarding your Natural Catering & Events enquiry (${enq.referenceCode}) for ${enq.eventType} on ${enq.eventDate}:`);
 
         resultBody.innerHTML = `
           <div style="display:flex;flex-direction:column;gap:18px;">

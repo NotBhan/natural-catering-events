@@ -383,8 +383,8 @@ function validateSiteSettings(raw: unknown, issues: string[]): SiteSettingsConte
     contactButtonsEnabled: settings.contactButtonsEnabled !== false,
     social,
     theme: {
-      primaryColor: checkText(theme.primaryColor ?? '#721224', 'settings.theme.primaryColor', { max: 32 }, issues),
-      goldBright: checkText(theme.goldBright ?? '#e0b868', 'settings.theme.goldBright', { max: 32 }, issues),
+      primaryColor: checkText(theme.primaryColor ?? '#c2410c', 'settings.theme.primaryColor', { max: 32 }, issues),
+      goldBright: checkText(theme.goldBright ?? '#f59e0b', 'settings.theme.goldBright', { max: 32 }, issues),
       fontPreset: checkText(theme.fontPreset ?? 'heritage', 'settings.theme.fontPreset', { max: 32 }, issues),
     },
     seo: {

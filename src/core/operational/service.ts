@@ -320,7 +320,7 @@ export async function syncPrivilegedAccounts(options?: {
   const customerPassword = optionalSeedCredential('CUSTOMER_SEED_PASSWORD', 'Client@2026!');
 
   const adminUsername = process.env.ADMIN_USERNAME?.trim() || 'admin';
-  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase() || 'admin@eventpointranchi.com';
+  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase() || 'admin@naturalcateringevents.com';
 
   const accounts = [
     {
@@ -333,7 +333,7 @@ export async function syncPrivilegedAccounts(options?: {
     },
     {
       username: 'content_editor',
-      email: 'editor@eventpointranchi.com',
+      email: 'editor@naturalcateringevents.com',
       password: editorPassword,
       hasExplicitPassword: Boolean(explicitEditor) || !isProduction(),
       firstName: 'Content Editor',
@@ -341,7 +341,7 @@ export async function syncPrivilegedAccounts(options?: {
     },
     {
       username: 'superadmin',
-      email: 'superadmin@eventpointranchi.com',
+      email: 'superadmin@naturalcateringevents.com',
       password: superadminPassword,
       hasExplicitPassword: Boolean(explicitSuperadmin) || !isProduction(),
       firstName: 'Vikramaditya',
@@ -349,7 +349,7 @@ export async function syncPrivilegedAccounts(options?: {
     },
     {
       username: 'event_manager',
-      email: 'manager@eventpointranchi.com',
+      email: 'manager@naturalcateringevents.com',
       password: managerPassword,
       hasExplicitPassword: Boolean(explicitManager) || !isProduction(),
       firstName: 'Rajesh',

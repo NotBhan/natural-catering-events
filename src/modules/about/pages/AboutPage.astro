@@ -3,26 +3,26 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Icon from '../../../components/Icon.astro';
 
 const values = [
-  { icon: 'sparkles', title: 'Designed in-house', body: 'Stage concepts, florals and lighting are created by our own design studio, never outsourced at the last minute.' },
-  { icon: 'utensils', title: 'Kitchen, not caterer', body: 'Our kitchen brigade cooks on site so every course reaches the table hot and exactly as tasted.' },
-  { icon: 'users', title: 'One accountable planner', body: 'The planner who walks you through the venue stays with you from the first site visit to the final farewell.' },
-  { icon: 'shield', title: 'Transparent pricing', body: 'Every quotation is itemised — venue, rooms, menu, décor and services with no hidden line items.' },
+  { icon: 'utensils', title: 'Cooked fresh, on site', body: 'Our kitchen brigade cooks at the venue so every course reaches the table hot and exactly as tasted.' },
+  { icon: 'users', title: 'One accountable planner', body: 'The coordinator who plans your menu stays with you from the first tasting to the final farewell.' },
+  { icon: 'sparkles', title: 'Complete event support', body: 'Catering, mandap and décor, makeup, photography and venue coordination handled by one Ranchi team.' },
+  { icon: 'shield', title: 'Transparent pricing', body: 'Every quotation is itemised — menu, décor and services with no hidden line items.' },
 ];
 
 const milestones = [
-  ['2011', 'Event Point Ranchi establishes wedding decor and event rental services in Ranchi with an expanding inventory of mandaps and setups.'],
-  ['2016', 'The kitchen goes in-house and the first seasonal menu programme launches.'],
-  ['2020', 'Our production and catering teams expand into larger celebration programmes.'],
-  ['2026', 'A full in-house production, catering and planning team serving celebrations across Ranchi.'],
+  ['2010', 'Natural Catering & Events begins catering weddings and family celebrations in Upper Chutia, Ranchi.'],
+  ['5.0★', 'Rated 5.0 across 85+ public reviews for food, service and event support.'],
+  ['50 km', 'Catering and event support delivered across Ranchi and nearby areas up to 50 km.'],
+  ['2026', 'A full-service catering and event team for weddings, birthdays and corporate occasions.'],
 ];
 ---
 
-<BaseLayout title="About us | Event Point Ranchi" description="Fifteen years of hosting weddings, receptions and corporate events in Ranchi.">
+<BaseLayout title="About us | Natural Catering & Events" description="Catering, wedding planning and event services in Ranchi since 2010.">
   <section class="page-hero">
     <div class="container">
       <span class="eyebrow">Our story</span>
-      <h1>Fifteen years of celebrations, crafted under one roof.</h1>
-      <p>What began as a small Ranchi celebration service is now a full event house — mandaps, stages, catering and production managed by one team.</p>
+      <h1>Since 2010, catering celebrations across Ranchi.</h1>
+      <p>Natural Catering &amp; Events is a Ranchi catering and event-planning team led by Sanjay — weddings, birthdays, corporate events and complete celebration support.</p>
     </div>
   </section>
 
@@ -30,15 +30,15 @@ const milestones = [
     <div class="container">
       <div class="split">
         <div class="split-media">
-          <img src="/storage/assets/banners/mandaps/banner-hero.webp" alt="Event Point Ranchi celebration" loading="lazy" />
+          <img src="/storage/assets/banners/catering/banner-hero.webp" alt="Natural Catering & Events celebration" loading="lazy" />
         </div>
         <div>
           <span class="eyebrow">Why families return</span>
-          <h2>We handle the details that usually get lost between vendors.</h2>
+          <h2>One team for the food, the décor and the details in between.</h2>
           <p class="lead mt-3">
-            Most celebrations fail on coordination, not on décor. Because our venues, kitchen and production crew
-            work as one team, nothing gets handed off — the person who designs your stage also briefs the lighting
-            operator and the service captain.
+            Most celebrations falter on coordination, not on flavour. Our kitchen, décor and on-site
+            crews work as one team, so the person who plans your menu also briefs the service captain
+            and the setup crew.
           </p>
           <div class="grid-2 mt-8">
             {values.map((value) => (
@@ -76,11 +76,11 @@ const milestones = [
       <div class="contact-strip">
         <div>
           <span class="eyebrow" style="color:var(--gold-bright);">Visit us</span>
-          <h2>Meet the team in person.</h2>
-          <p>Meet your planner and taste the menu. Consultations run daily between 10:00 and 19:00.</p>
+          <h2>Taste the menu in person.</h2>
+          <p>Meet the team and sample the menu. Consultations run daily between 9:00 and 22:00.</p>
         </div>
         <div class="contact-actions">
-          <a href="/contact" class="btn btn-gold btn-lg">Book a site visit</a>
+          <a href="/contact" class="btn btn-gold btn-lg">Book a tasting</a>
         </div>
       </div>
     </div>

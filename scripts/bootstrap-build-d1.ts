@@ -199,7 +199,7 @@ export async function bootstrapBuildD1(
 }
 
 async function main(): Promise<void> {
-  console.log('=== Event Point Build D1 Initial Bootstrap ===');
+  console.log('=== Natural Catering & Events Build D1 Initial Bootstrap ===');
   // For CLI execution against remote Cloudflare D1, ensure local fallback is not forced
   process.env.D1_LOCAL = '0';
 

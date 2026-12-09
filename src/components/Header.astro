@@ -29,10 +29,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <div class="container announcement-inner">
     <span class="announcement-item">
       <Icon name="pin" size={13} />
-      Wedding planning across Ranchi &amp; Jharkhand
+      Catering &amp; event planning across Ranchi &amp; Jharkhand
     </span>
     <span class="announcement-item announcement-mid">
-      {settings?.announcementText || 'Mandaps, stage designs, furniture & equipment — enquiries are quotations, not automatic bookings'}
+      {settings?.announcementText || 'Wedding catering, décor & complete event planning — enquiries are quotations, not automatic bookings'}
     </span>
     {settings?.contactButtonsEnabled !== false && (
       <a class="announcement-item announcement-phone" href={phoneHref}>
@@ -49,7 +49,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       <img src={logoUrl} alt={brandName} width="42" height="42" />
       <span class="brand-text">
         <strong>{brandName}</strong>
-        <span>Mandap · Stage · Equipment</span>
+        <span>Catering · Weddings · Events</span>
       </span>
     </a>
 
@@ -64,7 +64,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           <img src={logoUrl} alt="" width="34" height="34" />
           <div class="nav-drawer-brand-text">
             <strong>{brandName}</strong>
-            <span>Mandap · Stage · Equipment</span>
+            <span>Catering · Weddings · Events</span>
           </div>
         </div>
         <button type="button" class="nav-close-btn" data-nav-close aria-label="Close menu">
@@ -138,7 +138,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         <a href="/plan" class="btn btn-primary btn-block btn-lg">Plan your event</a>
         <a href={phoneHref} class="nav-drawer-phone">
           <Icon name="phone" size={15} />
-          <span>Call the Ranchi studio · {phone}</span>
+          <span>Call the Ranchi office · {phone}</span>
         </a>
         <a href="/admin/login" class="nav-drawer-staff">
           <Icon name="shield" size={13} /> Staff console

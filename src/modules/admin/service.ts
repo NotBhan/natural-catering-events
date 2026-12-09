@@ -1003,8 +1003,8 @@ export async function saveSiteSettings(form: FormData | null): Promise<void> {
   const longitude = lonStr ? parseFloat(lonStr) : null;
   const footer_text = getString(form, 'footer_text');
   const contact_buttons_enabled = form?.has('contact_buttons_enabled') ? 1 : 0;
-  const primary_color = getString(form, 'primary_color') || '#721224';
-  const gold_bright = getString(form, 'gold_bright') || '#e0b868';
+  const primary_color = getString(form, 'primary_color') || '#c2410c';
+  const gold_bright = getString(form, 'gold_bright') || '#f59e0b';
 
   const coordCheck = validateCoordinates(latitude, longitude);
   if (!coordCheck.valid) {

@@ -79,7 +79,7 @@ export class EnquiryQrService {
   private defaultBaseUrl: string;
 
   constructor(defaultBaseUrl?: string) {
-    this.defaultBaseUrl = defaultBaseUrl || process.env.PUBLIC_SITE_URL || 'https://eventpointranchi.com';
+    this.defaultBaseUrl = defaultBaseUrl || process.env.PUBLIC_SITE_URL || 'https://naturalcateringevents.com';
   }
 
   /**
@@ -145,7 +145,7 @@ export class EnquiryQrService {
     // Check if input is a URL containing ?token=... or ?ref=...
     if (trimmed.includes('http://') || trimmed.includes('https://') || trimmed.includes('/admin/enquiries/scan')) {
       try {
-        const dummyBase = 'https://eventpointranchi.com';
+        const dummyBase = 'https://naturalcateringevents.com';
         const parsedUrl = new URL(trimmed.startsWith('http') ? trimmed : `${dummyBase}${trimmed}`);
         token = parsedUrl.searchParams.get('token') || '';
         referenceCode = parsedUrl.searchParams.get('ref') || '';

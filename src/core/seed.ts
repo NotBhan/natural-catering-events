@@ -29,19 +29,19 @@ export function seedDatabase(db: DatabaseSync): void {
   try {
     insert(
       `INSERT INTO users (username, email, password_hash, first_name, role) VALUES (?, ?, ?, ?, ?)`,
-      ['admin', 'admin@eventpointranchi.com', hashPassword(adminPassword), 'Root', 'developer'],
+      ['admin', 'admin@naturalcateringevents.com', hashPassword(adminPassword), 'Root', 'developer'],
     );
     insert(
       `INSERT INTO users (username, email, password_hash, first_name, role) VALUES (?, ?, ?, ?, ?)`,
-      ['superadmin', 'superadmin@eventpointranchi.com', hashPassword(superadminPassword), 'Vikramaditya', 'superadmin'],
+      ['superadmin', 'superadmin@naturalcateringevents.com', hashPassword(superadminPassword), 'Vikramaditya', 'superadmin'],
     );
     insert(
       `INSERT INTO users (username, email, password_hash, first_name, role) VALUES (?, ?, ?, ?, ?)`,
-      ['event_manager', 'manager@eventpointranchi.com', hashPassword(managerPassword), 'Rajesh', 'admin'],
+      ['event_manager', 'manager@naturalcateringevents.com', hashPassword(managerPassword), 'Rajesh', 'admin'],
     );
     insert(
       `INSERT INTO users (username, email, password_hash, first_name, role) VALUES (?, ?, ?, ?, ?)`,
-      ['content_editor', 'editor@eventpointranchi.com', hashPassword(editorPassword), 'Content Editor', 'editor'],
+      ['content_editor', 'editor@naturalcateringevents.com', hashPassword(editorPassword), 'Content Editor', 'editor'],
     );
     const customerSeed = [
       ['rohit_sharma', 'Rohit Sharma', 'rohit.sharma@example.com', '9876543210', 'Flat 402, Sea Green Heights, Worli, Mumbai'],
@@ -273,17 +273,17 @@ export function seedDatabase(db: DatabaseSync): void {
     insert(
       `INSERT INTO homepage (id, hero_title, hero_description, hero_image) VALUES (1, ?, ?, ?)`,
       [
-        "Create the Wedding Setup You've Always Imagined.",
-        'Royal mandaps, statement stage designs, furniture and event equipment — planned, delivered and styled by one Ranchi team. Share your vision and receive a considered quotation.',
+        'Catering & Celebrations, Planned Around You.',
+        'Wedding catering, mandap and stage design, décor and event planning — one Ranchi team from menu tasting to the final farewell. Share your vision and receive a considered quotation.',
         '/storage/assets/banners/homepage/banner-hero.webp',
       ],
     );
 
     const homeFeatures = [
-      ['archway', 'Signature Mandaps', 'Carved, floral and contemporary mandap concepts built to your dimensions.'],
-      ['theater', 'Stage Design Studio', 'Reception and ceremony stages styled around your palette and venue.'],
+      ['utensils', 'Wedding & Event Catering', 'Vegetarian and non-vegetarian menus, live counters and on-site service for every occasion.'],
+      ['sparkles', 'Mandap & Décor', 'Mandap, stage and floral setups styled around your palette and venue.'],
       ['chair', 'Furniture & Equipment', 'Chairs, tables, lounge seating, lighting and event essentials in one place.'],
-      ['shield', 'One Planning Team', 'A single Ranchi-based coordinator from first enquiry to final setup.'],
+      ['users', 'One Planning Team', 'A single Ranchi-based coordinator from first enquiry to final setup.'],
     ] as const;
     homeFeatures.forEach(([icon, title, description], index) => {
       insert(
@@ -293,16 +293,16 @@ export function seedDatabase(db: DatabaseSync): void {
     });
 
     insert(`INSERT INTO contact_info (id, address, phone, email) VALUES (1, ?, ?, ?)`, [
-      'Event Point, Main Road, Ranchi, Jharkhand 834001, India',
-      '+91 98765 43210',
-      'info@eventpointranchi.com',
+      'Dhumsa Toli, Upper Chutia, Ranchi, Jharkhand 834001, India',
+      '+91 91227 73406',
+      'naturalcateringevents@gmail.com',
     ]);
 
     const pages = [
       ['mandaps', 'Wedding Mandaps, Designed Around You', 'Explore traditional, floral and contemporary mandap concepts with clear standard dimensions.', 'MANDAP COLLECTION', '/storage/assets/banners/mandaps/banner-hero.webp'],
       ['stages', 'Reception & Ceremony Stages', 'Statement backdrops, layered florals and lighting designed for photographs and guest sightlines.', 'STAGE DESIGNS', '/storage/assets/banners/stages/banner-hero.webp'],
       ['equipment', 'Furniture & Event Equipment', 'Build a practical equipment list with quantities, finishes and specifications.', 'EQUIPMENT CATALOGUE', '/storage/assets/banners/equipment/banner-hero.webp'],
-      ['gallery', 'Moments At Event Point Ranchi', 'Mandap details, stage settings and celebrations styled by our Ranchi team.', 'THE COLLECTION', '/storage/assets/banners/gallery/banner-hero.webp'],
+      ['gallery', 'Moments With Natural Catering & Events', 'Wedding menus, mandap details, stage settings and celebrations styled by our Ranchi team.', 'THE COLLECTION', '/storage/assets/banners/gallery/banner-hero.webp'],
     ] as const;
     for (const [key, title, subtitle, badge, image] of pages) {
       insert(
@@ -519,7 +519,7 @@ export function seedDatabase(db: DatabaseSync): void {
       ],
     );
 
-    /* ==================== Event Point Ranchi catalogue ==================== */
+    /* ==================== Natural Catering & Events catalogue ==================== */
 
     const mandapSeed = [
       {
@@ -1053,7 +1053,7 @@ export function seedDatabase(db: DatabaseSync): void {
         eventDate: isoDate(24),
         endDate: null,
         eventTime: '17:00',
-        venue: 'Event Point Studio, Main Road, Ranchi',
+        venue: 'Upper Chutia, Ranchi',
         guests: 180,
         budget: '₹3,00,000 – ₹7,00,000',
         requiresRooms: 0,

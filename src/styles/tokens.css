@@ -1,41 +1,41 @@
 :root {
   /* Ink & text */
-  --ink: #2a1419;
-  --ink-2: #3d2a2e;
-  --body: #65585b;
-  --muted: #6f6468;
+  --ink: #211a17;
+  --ink-2: #332823;
+  --body: #5f5650;
+  --muted: #6d635c;
   --on-dark: #ffffff;
-  --on-dark-soft: #e8d9d3;
+  --on-dark-soft: #f2e4d8;
 
   /* Surfaces */
-  --canvas: #faf8f5;
-  --canvas-warm: #faf8f5;
+  --canvas: #fffaf5;
+  --canvas-warm: #fff6ee;
   --surface: #ffffff;
-  --surface-warm: #f5f0e6;
+  --surface-warm: #fff1e3;
   --surface-card: #ffffff;
-  --surface-2: #f5f0e6;
-  --surface-3: #efe6d8;
-  --dark: #2e0a12;
-  --dark-2: #3b0d18;
-  --dark-3: #511522;
+  --surface-2: #fff1e3;
+  --surface-3: #ffe6d1;
+  --dark: #1c1512;
+  --dark-2: #241a15;
+  --dark-3: #33241c;
 
   /* Lines */
-  --line: #e9e0d5;
-  --line-strong: #d9cbbb;
-  --line-dark: #57242f;
+  --line: #f0e0d2;
+  --line-strong: #e2cbb7;
+  --line-dark: #4a2f22;
 
-  /* Brand — deep royal maroon */
-  --brand-maroon: #721224;
-  --brand-maroon-dark: #540d1a;
-  --brand-maroon-light: #8c1d33;
+  /* Brand — signature orange */
+  --brand-maroon: #c2410c;
+  --brand-maroon-dark: #9a3412;
+  --brand-maroon-light: #ea580c;
 
-  /* Brand — restrained antique gold */
-  --gold: #a9862f;
-  --gold-deep: #8a6a1e;
-  --gold-antique: #c8a251;
-  --gold-bright: #c8a251;
-  --gold-soft: #f7f0dc;
-  --gold-ink: #6b5316;
+  /* Brand — warm amber accent */
+  --gold: #b45309;
+  --gold-deep: #92400e;
+  --gold-antique: #f59e0b;
+  --gold-bright: #f59e0b;
+  --gold-soft: #fff4e0;
+  --gold-ink: #7c2d12;
 
   /* Semantic */
   --success: #15803d;

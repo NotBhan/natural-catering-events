@@ -11,7 +11,7 @@ Astro.response.headers.set('Cache-Control', 'private, no-store');
 Astro.response.headers.set('Pragma', 'no-cache');
 
 const settings = await getSiteSettings();
-const brandName = settings.name || 'Event Point Ranchi';
+const brandName = settings.name || 'Natural Catering & Events';
 const { ref } = Astro.params;
 const tokenParam = Astro.url.searchParams.get('token') || '';
 const lookup = resolveReceiptLookup(ref, tokenParam, Boolean(Astro.locals.adminAuth?.isAdmin));
@@ -36,7 +36,7 @@ const document = receiptData ? buildEnquiryDocument(receiptData) : null;
 
 <BaseLayout
   title={enquiry ? `Enquiry Acknowledgement ${enquiry.referenceCode} | ${brandName}` : `Enquiry Not Found | ${brandName}`}
-  description="Official enquiry acknowledgement and quotation document for Event Point Ranchi."
+  description="Official enquiry acknowledgement and quotation document for Natural Catering & Events."
   noCart
   noDock
 >
@@ -101,7 +101,7 @@ const document = receiptData ? buildEnquiryDocument(receiptData) : null;
     document.getElementById('shareReceiptBtn')?.addEventListener('click', async () => {
       const shareData = {
         title: document.title,
-        text: 'Event Point Ranchi — official enquiry document',
+        text: 'Natural Catering & Events — official enquiry document',
         url: window.location.href,
       };
       if (navigator.share) {

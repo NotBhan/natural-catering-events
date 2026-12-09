@@ -233,7 +233,7 @@ export class PhonePeProvider implements PaymentProvider {
       originalTransactionId: params.providerPaymentId,
       merchantTransactionId: refundTransactionId,
       amount: Math.round(params.amountPaise),
-      callbackUrl: `${process.env.PUBLIC_URL || 'https://eventpointranchi.com'}/api/payment/webhook/phonepe`,
+      callbackUrl: `${process.env.PUBLIC_URL || 'https://naturalcateringevents.com'}/api/payment/webhook/phonepe`,
     };
 
     const base64Payload = Buffer.from(JSON.stringify(payload)).toString('base64');

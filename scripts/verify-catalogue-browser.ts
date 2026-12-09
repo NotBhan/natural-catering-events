@@ -38,7 +38,7 @@ const buildClient = new D1Client({ localDbPath: tempBuildDb });
 // Seed runtimeClient with existing public-content.json data
 await runtimeClient.query(
   `INSERT INTO site_settings (id, name, legal_name, tagline, short_description, logo_url, favicon_url, phone, whatsapp, email, address, venue_address, business_hours, default_title, default_description, og_image_url)
-   VALUES ('global', 'Event Point Ranchi', 'Event Point', 'Weddings', 'Decorators', '', '', '+91 90000 00000', '919000000000', 'test@test.com', 'Ranchi', 'Ranchi', '10-19', 'Title', 'Desc', '')`,
+   VALUES ('global', 'Natural Catering & Events', 'Natural Catering & Events', 'Weddings', 'Decorators', '', '', '+91 90000 00000', '919000000000', 'test@test.com', 'Ranchi', 'Ranchi', '10-19', 'Title', 'Desc', '')`,
 );
 
 const pages = ['home', 'mandaps', 'stages', 'equipment', 'gallery', 'catering'];

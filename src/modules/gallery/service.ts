@@ -22,8 +22,8 @@ export const GALLERY_DEFAULT_PER_PAGE = 24;
 
 // Fallback hero copy only; the admin-editable D1 page content takes precedence.
 const DEFAULT_SETTINGS: GalleryPageSettings = {
-  hero_title: 'Moments At Event Point Ranchi',
-  hero_subtitle: 'Mandap details, stage settings and celebrations styled by our Ranchi team.',
+  hero_title: 'Moments With Natural Catering & Events',
+  hero_subtitle: 'Wedding menus, mandap details, stage settings and celebrations styled by our Ranchi team.',
   hero_badge: 'The collection',
   hero_image: null,
 };

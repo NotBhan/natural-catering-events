@@ -1,9 +1,9 @@
 {
-  "name": "event-point-astro",
+  "name": "natural-catering-astro",
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Event Point Ranchi — wedding mandap, stage design, furniture and event equipment planning, built as removable Astro feature modules.",
+  "description": "Natural Catering & Events — Ranchi catering, wedding planning and event services, built as removable Astro feature modules.",
   "engines": {
     "node": ">=22.5"
   },

@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { makeDocuments } from './helpers/content-fixtures';
 import { documentsFromSnapshot, SITE_PAGE_IDS } from '../src/core/content-storage/mapping';
 import { validatePublicationDocuments } from '../src/core/content-storage/schema';
+import { site as appSite } from '../src/core/config';
 import type { MergedHomepageContent, MergedSiteSettings, PageContent, ServiceItem } from '../src/core/content/types';
 
 function page(pageKey: string): PageContent {
@@ -163,7 +164,7 @@ test('a seed tagline is replaced by the approved repository value', () => {
 
   const site = documents.find((document) => document.pageId === 'site');
   assert.ok(site && site.pageId === 'site');
-  assert.equal(site!.settings.tagline, 'Wedding Mandap, Stage Designs, Furniture & Event Equipment Planning');
+  assert.equal(site!.settings.tagline, appSite.tagline);
   assert.doesNotMatch(site!.settings.tagline, /test|1793530800710/i);
 });
 

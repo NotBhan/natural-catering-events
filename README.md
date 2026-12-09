@@ -1,9 +1,9 @@
-# Event Point Ranchi — Wedding Setup Planning (Astro)
+# Natural Catering & Events — Catering, Weddings & Event Planning (Astro)
 
-Event Point Ranchi is a wedding mandap, stage design, furniture and event equipment planning business in
-Ranchi, Jharkhand. This Astro SSR application lets couples browse the catalogue, build a structured
-set of event requirements, and send a quotation enquiry that the operations team manages in the admin
-console.
+Natural Catering & Events is a catering, wedding planning and event services business in Upper Chutia,
+Ranchi, Jharkhand. This Astro SSR application lets customers browse catering packages, mandaps, stage
+designs and event equipment, build a structured set of requirements, and send a quotation enquiry that
+the operations team manages in the admin console.
 
 The application is organised as **self-registering feature modules** so features can be added or
 removed without touching shared code.
@@ -20,7 +20,7 @@ npm run db:reset     # delete the SQLite file; it is reseeded on the next reques
 
 ### Public experience
 
-- `/` — brand homepage with mandap, stage, equipment, gallery and how-it-works sections.
+- `/` — brand homepage with catering, mandap, stage, equipment, gallery and how-it-works sections.
 - `/mandaps`, `/mandaps/:slug` — mandap catalogue with categories, search, dimensions and custom sizing.
 - `/stages`, `/stages/:slug` — stage design catalogue with style filters and decoration notes.
 - `/equipment` — furniture and equipment catalogue with category tabs and quantity selectors.

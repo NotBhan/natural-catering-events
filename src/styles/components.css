@@ -1172,7 +1172,7 @@ details[open] .summary-chevron {
   left: 0;
   width: 0%;
   height: 3px;
-  background: linear-gradient(90deg, var(--gold-deep, #c8a251), var(--gold, #d4b896), var(--brand-maroon, #721224));
+  background: linear-gradient(90deg, var(--gold-deep, #f59e0b), var(--gold, #d4b896), var(--brand-maroon, #c2410c));
   z-index: 10000;
   pointer-events: none;
   opacity: 0;

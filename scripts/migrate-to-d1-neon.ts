@@ -12,7 +12,7 @@ export async function runMigration(): Promise<MigrationStats> {
   if (typeof process !== 'undefined' && process.loadEnvFile) {
     try { process.loadEnvFile(); } catch {}
   }
-  console.log('--- Starting Event Point Ranchi Architecture Migration ---');
+  console.log('--- Starting Natural Catering & Events Architecture Migration ---');
 
   const sqlite = new DatabaseSync('./data/event-point.db');
   const d1 = getD1Client();
@@ -52,7 +52,7 @@ export async function runMigration(): Promise<MigrationStats> {
       [
         u.id,
         u.username,
-        u.email || `${u.username}@eventpointranchi.com`,
+        u.email || `${u.username}@naturalcateringevents.com`,
         u.password_hash,
         u.first_name || '',
         u.role || 'customer',
@@ -344,13 +344,29 @@ export async function runMigration(): Promise<MigrationStats> {
       announcement_location, announcement_phone, maintenance_enabled, maintenance_message
     ) VALUES (
       'global', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'INR', 'en-IN',
-      1, 'Mandaps, stage designs, furniture & equipment — enquiries are quotations, not automatic bookings',
-      'Wedding planning across Ranchi & Jharkhand', ?, 0, ''
+      1, 'Wedding catering, décor & complete event planning — enquiries are quotations, not automatic bookings',
+      'Catering & event planning across Ranchi & Jharkhand', ?, 0, ''
     ) ON CONFLICT (id) DO UPDATE SET
       name = excluded.name,
+      legal_name = excluded.legal_name,
+      tagline = excluded.tagline,
+      short_description = excluded.short_description,
+      logo_url = excluded.logo_url,
+      favicon_url = excluded.favicon_url,
       phone = excluded.phone,
       whatsapp = excluded.whatsapp,
-      address = excluded.address`,
+      email = excluded.email,
+      address = excluded.address,
+      venue_address = excluded.venue_address,
+      business_hours = excluded.business_hours,
+      social_links_json = excluded.social_links_json,
+      primary_color = excluded.primary_color,
+      gold_bright = excluded.gold_bright,
+      default_title = excluded.default_title,
+      default_description = excluded.default_description,
+      announcement_text = excluded.announcement_text,
+      announcement_location = excluded.announcement_location,
+      announcement_phone = excluded.announcement_phone`,
     [
       site.name,
       site.legalName,
@@ -363,12 +379,12 @@ export async function runMigration(): Promise<MigrationStats> {
       site.email,
       site.address,
       site.venueAddress,
-      'Daily, 10:00 – 19:00',
+      'Daily, 9:00 AM – 10:00 PM',
       socialLinksJson,
-      '#721224',
-      '#e0b868',
+      '#c2410c',
+      '#f59e0b',
       'heritage',
-      `${site.name} | Wedding Mandaps, Stage Designs & Event Equipment in Ranchi`,
+      `${site.name} | Catering, Wedding & Event Services in Ranchi`,
       site.shortDescription,
       '/storage/assets/banners/homepage/banner-hero.webp',
       site.phone,
@@ -382,13 +398,13 @@ export async function runMigration(): Promise<MigrationStats> {
       id: 'sec_hero',
       section_key: 'hero',
       section_type: 'hero',
-      title: "Create the Wedding Setup You've Always Imagined.",
-      subtitle: 'Mandaps, stage designs, furniture and event equipment — planned and delivered by one Ranchi team.',
-      description: 'Choose what you love, add your dimensions and send a single, complete requirement.',
+      title: 'Catering & Celebrations, Planned Around You.',
+      subtitle: 'Wedding catering, mandap and stage design, décor and event planning — one Ranchi team from menu tasting to the final farewell.',
+      description: 'Choose your menu and setup, add your guest count and send a single, complete requirement.',
       image_url: '/storage/assets/banners/homepage/banner-hero.webp',
-      cta_label: 'Explore Mandaps',
-      cta_url: '/mandaps',
-      badge: 'Wedding Planning · Ranchi',
+      cta_label: 'Explore Catering',
+      cta_url: '/catering',
+      badge: 'Catering & Events · Ranchi',
       is_visible: 1,
       sort_order: 1,
       config_json: JSON.stringify({ secondaryCta: { label: 'Plan Your Event', url: '/plan' } }),
@@ -397,20 +413,20 @@ export async function runMigration(): Promise<MigrationStats> {
       id: 'sec_features',
       section_key: 'features',
       section_type: 'features',
-      title: 'Everything for your wedding, handled under one roof.',
-      subtitle: 'Why Ranchi families trust Event Point for complete setups',
+      title: 'Everything for your celebration, handled under one roof.',
+      subtitle: 'Why Ranchi families trust Natural Catering & Events for complete catering and event support',
       description: '',
       image_url: '',
       cta_label: '',
       cta_url: '',
-      badge: 'Why Event Point',
+      badge: 'Why Natural Catering & Events',
       is_visible: 1,
       sort_order: 2,
       config_json: JSON.stringify([
-        { icon: 'archway', title: 'Signature Mandaps', description: 'Carved, floral and contemporary mandap concepts built to your dimensions.' },
-        { icon: 'theater', title: 'Stage Design Studio', description: 'Reception and ceremony stages styled around your palette and venue.' },
+        { icon: 'utensils', title: 'Wedding & Event Catering', description: 'Vegetarian and non-vegetarian menus, live counters and on-site service for every occasion.' },
+        { icon: 'sparkles', title: 'Mandap & Décor', description: 'Mandap, stage and floral setups styled around your palette and venue.' },
         { icon: 'chair', title: 'Furniture & Equipment', description: 'Chairs, tables, lounge seating, lighting and event essentials in one place.' },
-        { icon: 'shield', title: 'One Planning Team', description: 'A single Ranchi-based coordinator from first enquiry to final setup.' },
+        { icon: 'users', title: 'One Planning Team', description: 'A single Ranchi-based coordinator from first enquiry to final setup.' },
       ]),
     },
     {
@@ -428,8 +444,8 @@ export async function runMigration(): Promise<MigrationStats> {
       sort_order: 3,
       config_json: JSON.stringify([
         { stepNumber: '01', title: 'Share your date & venue', description: 'Tell us the event type, date, guest count and location in Ranchi.' },
-        { stepNumber: '02', title: 'Select mandap & stage', description: 'Choose a design or request custom dimensions for your venue.' },
-        { stepNumber: '03', title: 'Build your equipment list', description: 'Add chairs, tables, lounge seating, lighting and essentials with quantities.' },
+        { stepNumber: '02', title: 'Choose your menu', description: 'Pick a catering package and add dishes, or request a custom menu.' },
+        { stepNumber: '03', title: 'Add mandap, stage & equipment', description: 'Build the full setup with décor, seating, lighting and essentials.' },
         { stepNumber: '04', title: 'Receive a quotation', description: 'Our team checks availability and sends an itemised quotation — not an auto-booking.' },
         { stepNumber: '05', title: 'Confirm in writing', description: 'Dates and stock are held only after you confirm the quotation with us.' },
       ]),
@@ -689,14 +705,14 @@ export async function runMigration(): Promise<MigrationStats> {
 
   // 2.10 SEO Settings Defaults
   const defaultSeoPages = [
-    { key: 'home', title: `${site.name} | Wedding Mandaps, Stage Designs & Event Equipment in Ranchi`, desc: site.shortDescription },
+    { key: 'home', title: `${site.name} | Catering, Wedding & Event Services in Ranchi`, desc: site.shortDescription },
     { key: 'mandaps', title: `Wedding Mandap Designs | ${site.name}`, desc: 'Browse handcrafted traditional and contemporary wedding mandaps in Ranchi.' },
     { key: 'stages', title: `Wedding & Reception Stage Designs | ${site.name}`, desc: 'Exquisite reception, engagement and wedding stage decorations in Ranchi.' },
     { key: 'equipment', title: `Furniture & Event Equipment Hire | ${site.name}`, desc: 'Chairs, banquet tables, lounge sofas, sound and lighting setup in Ranchi.' },
-    { key: 'catering', title: `Wedding Catering Packages | ${site.name}`, desc: 'Pure vegetarian and royal wedding feast menus curated in Ranchi.' },
-    { key: 'gallery', title: `Wedding Setup Gallery | ${site.name}`, desc: 'Explore our portfolio of mandaps, stages and decor in Ranchi.' },
-    { key: 'plan', title: `Plan Your Event Requirements | ${site.name}`, desc: 'Customise mandap dimensions, stage styling and equipment lists for an accurate quotation.' },
-    { key: 'contact', title: `Contact Us | ${site.name}`, desc: `Connect with Event Point Ranchi at ${site.phone} or visit our venue.` },
+    { key: 'catering', title: `Wedding & Event Catering Packages | ${site.name}`, desc: 'Vegetarian and non-vegetarian wedding and event catering menus curated in Ranchi.' },
+    { key: 'gallery', title: `Catering & Event Gallery | ${site.name}`, desc: 'Explore our portfolio of catering, mandaps, stages and décor in Ranchi.' },
+    { key: 'plan', title: `Plan Your Event Requirements | ${site.name}`, desc: 'Choose a menu and setup for an accurate, itemised quotation.' },
+    { key: 'contact', title: `Contact Us | ${site.name}`, desc: `Connect with Natural Catering & Events at ${site.phone} or visit our office.` },
   ];
   for (const p of defaultSeoPages) {
     await d1.query(
@@ -705,7 +721,7 @@ export async function runMigration(): Promise<MigrationStats> {
        ON CONFLICT (page_key) DO UPDATE SET
          title = excluded.title,
          description = excluded.description`,
-      [p.key, p.title, p.desc, `https://eventpointranchi.com/${p.key === 'home' ? '' : p.key}`],
+      [p.key, p.title, p.desc, `https://naturalcateringevents.com/${p.key === 'home' ? '' : p.key}`],
     );
   }
   stats.d1['seo_settings'] = { source: defaultSeoPages.length, target: defaultSeoPages.length, matched: true };

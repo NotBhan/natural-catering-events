@@ -13,7 +13,7 @@ const { error, next, username } = Astro.props;
 const csrf = Astro.locals.csrf;
 ---
 
-<BaseLayout title="Log in | Event Point Ranchi" noCart noDock>
+<BaseLayout title="Log in | Natural Catering & Events" noCart noDock>
   <section class="auth-page">
     <div class="auth-card">
       <div class="auth-head">
@@ -49,7 +49,7 @@ const csrf = Astro.locals.csrf;
       </form>
 
       <p class="auth-foot">
-        New to Event Point Ranchi? <a href={`/register${next ? `?next=${encodeURIComponent(next)}` : ''}`}>Create an account</a>
+        New to Natural Catering & Events? <a href={`/register${next ? `?next=${encodeURIComponent(next)}` : ''}`}>Create an account</a>
       </p>
 
       <p class="auth-foot" style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted, #71717a);">

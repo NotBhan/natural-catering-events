@@ -2,7 +2,7 @@ import { runDatabaseIntegrityAudit } from '../src/core/operational/db-integrity-
 
 async function main() {
   console.log('====================================================');
-  console.log('  Event Point Ranchi — Database & Ledger Integrity Audit');
+  console.log('  Natural Catering & Events — Database & Ledger Integrity Audit');
   console.log('====================================================\n');
 
   try {

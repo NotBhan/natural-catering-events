@@ -52,7 +52,7 @@ const paginationWindow = (() => {
 ---
 
 <BaseLayout
-  title={pageContent.seo_title || "Gallery | Event Point Ranchi"}
+  title={pageContent.seo_title || "Gallery | Natural Catering & Events"}
   description={pageContent.seo_description || heroSubtitle}
 >
   <section class:list={['page-hero', { 'with-image': showBanner }]}>
@@ -150,7 +150,7 @@ const paginationWindow = (() => {
                     sizes={tileImage.sizes}
                     width="400"
                     height="300"
-                    alt={item.title || 'Event Point Ranchi celebration design'}
+                    alt={item.title || 'Natural Catering & Events celebration design'}
                     loading={pagination.page === 1 && index < 5 ? 'eager' : 'lazy'}
                     decoding="async"
                   />

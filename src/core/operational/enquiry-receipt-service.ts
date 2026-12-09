@@ -100,7 +100,7 @@ export class EnquiryReceiptService {
   private defaultBaseUrl: string;
 
   constructor(defaultBaseUrl?: string) {
-    this.defaultBaseUrl = defaultBaseUrl || process.env.PUBLIC_SITE_URL || 'https://eventpointranchi.com';
+    this.defaultBaseUrl = defaultBaseUrl || process.env.PUBLIC_SITE_URL || 'https://naturalcateringevents.com';
   }
 
   /**
@@ -256,12 +256,12 @@ export class EnquiryReceiptService {
       qrDataUrl,
       verificationUrl,
       businessInfo: {
-        brandName: settings.name || 'Event Point Ranchi',
-        legalName: settings.legalName || 'Event Point Ranchi Pvt. Ltd.',
-        tagline: settings.tagline || 'Bespoke Wedding Mandaps, Stages & Luxury Celebrations',
-        phone: settings.phone || '+91 98765 43210',
-        email: settings.email || 'contact@eventpoint.in',
-        address: settings.address || 'Main Road, Ranchi, Jharkhand 834001',
+        brandName: settings.name || 'Natural Catering & Events',
+        legalName: settings.legalName || 'Natural Catering & Events',
+        tagline: settings.tagline || 'Catering, Wedding Planning & Complete Event Services in Ranchi',
+        phone: settings.phone || '+91 91227 73406',
+        email: settings.email || 'naturalcateringevents@gmail.com',
+        address: settings.address || 'Dhumsa Toli, Upper Chutia, Ranchi, Jharkhand 834001',
         website: host,
       },
     };
@@ -282,8 +282,8 @@ export class EnquiryReceiptService {
     const fontItalic = await pdfDoc.embedFont(StandardFonts.HelveticaOblique);
 
     // Brand color palette
-    const maroonColor = rgb(114 / 255, 18 / 255, 36 / 255); // #721224
-    const goldColor = rgb(200 / 255, 162 / 255, 81 / 255); // #c8a251
+    const maroonColor = rgb(194 / 255, 65 / 255, 12 / 255); // #c2410c
+    const goldColor = rgb(245 / 255, 158 / 255, 11 / 255); // #f59e0b
     const darkInk = rgb(17 / 255, 24 / 255, 39 / 255); // #111827
     const bodyInk = rgb(55 / 255, 65 / 255, 81 / 255); // #374151
     const lightGray = rgb(107 / 255, 114 / 255, 128 / 255); // #6b7280
@@ -651,10 +651,10 @@ export class EnquiryReceiptService {
       height: 0.5,
       color: borderGray,
     });
-    page.drawText('For Event Point Ranchi', { x: pageWidth - 175, y: y - 2, size: 7.5, font: fontRegular, color: lightGray });
+    page.drawText('For Natural Catering & Events', { x: pageWidth - 175, y: y - 2, size: 7.5, font: fontRegular, color: lightGray });
 
     // Footer timestamp & copyright
-    page.drawText(cleanPdfText(`Generated on ${new Date().toUTCString()} - Official Document - Event Point Ranchi`), {
+    page.drawText(cleanPdfText(`Generated on ${new Date().toUTCString()} - Official Document - Natural Catering & Events`), {
       x: 40,
       y: 24,
       size: 7,

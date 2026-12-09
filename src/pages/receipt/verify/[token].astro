@@ -15,7 +15,7 @@ if (!paymentsEnabled()) {
 
 const { getReceiptService, formatINR } = await import('../../../core/payment/receipt-service');
 const settings = await getSiteSettings();
-const brandName = settings.name || 'Event Point Ranchi';
+const brandName = settings.name || 'Natural Catering & Events';
 
 const { token } = Astro.params;
 const receiptService = getReceiptService(Astro.url.origin);
@@ -42,7 +42,7 @@ const isRefunded = receiptData?.isRefunded || receiptData?.receipt.status === 'r
 
 <BaseLayout
   title={receiptData ? `Receipt Verification ${receiptData.receipt.receipt_number} | ${brandName}` : `Receipt Not Found | ${brandName}`}
-  description="Official cryptographic verification portal for Event Point Ranchi payment receipts."
+  description="Official cryptographic verification portal for Natural Catering & Events payment receipts."
   noDock
 >
   <section class="page-hero">
@@ -171,7 +171,7 @@ const isRefunded = receiptData?.isRefunded || receiptData?.receipt.status === 'r
             </div>
             <div style="font-size:12.5px;color:var(--body);line-height:1.45;">
               <strong style="color:var(--gold-ink);display:block;margin-bottom:2px;">
-                Event Point Ranchi & SARVIN Official Digital Seal
+                Natural Catering & Events Official Digital Seal
               </strong>
               This transaction token is mapped to our private banking key on the PhonePe acquiring network. No third-party alterations or duplicate tokens can generate this verification.
             </div>

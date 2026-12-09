@@ -17,13 +17,15 @@ const phone = settings?.phone || site.phone;
 const email = settings?.email || site.email;
 const address = settings?.address || site.address;
 const whatsapp = settings?.whatsapp || site.whatsapp;
-const businessHours = settings?.businessHours || 'Daily, 10:00 – 19:00';
+const website = site.website;
+const businessHours = settings?.businessHours || 'Daily, 9:00 AM – 10:00 PM';
 const socialLinks: ReadonlyArray<{ label: string; href: string }> = settings?.social || site.social;
 const mapsUrl = settings?.googleMapsUrl;
 
 const nav = getNav();
 const planLinks = [
   ['Plan your event', '/plan'],
+  ['Catering packages', '/catering'],
   ['Wedding mandaps', '/mandaps'],
   ['Stage designs', '/stages'],
   ['Furniture & equipment', '/equipment'],
@@ -54,8 +56,8 @@ const phoneHref = `tel:${phone.replace(/\s/g, '')}`;
           </span>
         </a>
         <p class="footer-brand-copy">
-          Wedding mandap, stage design, furniture and event equipment planning in Ranchi. Share your
-          dates and vision — we respond with a considered quotation.
+          Catering, wedding planning and complete event support in Ranchi. Share your dates, guest
+          count and menu preferences — we respond with a considered quotation.
         </p>
         <div class="footer-social" aria-label="Follow us">
           {socialLinks.map((social) => {
@@ -101,7 +103,7 @@ const phoneHref = `tel:${phone.replace(/\s/g, '')}`;
           <li>
             <span class="footer-contact-icon"><Icon name="pin" size={15} /></span>
             <span class="footer-contact-copy">
-              <span class="footer-contact-label">Studio</span>
+              <span class="footer-contact-label">Office</span>
               {mapsUrl ? (
                 <a href={mapsUrl} target="_blank" rel="noopener noreferrer">{address}</a>
               ) : (
@@ -124,9 +126,16 @@ const phoneHref = `tel:${phone.replace(/\s/g, '')}`;
             </span>
           </li>
           <li>
+            <span class="footer-contact-icon"><Icon name="external" size={15} /></span>
+            <span class="footer-contact-copy">
+              <span class="footer-contact-label">Website</span>
+              <a href={website} target="_blank" rel="noopener noreferrer">{website.replace(/^https?:\/\//, '')}</a>
+            </span>
+          </li>
+          <li>
             <span class="footer-contact-icon"><Icon name="clock" size={15} /></span>
             <span class="footer-contact-copy">
-              <span class="footer-contact-label">Studio visits</span>
+              <span class="footer-contact-label">Office hours</span>
               <span>{businessHours}</span>
             </span>
           </li>
@@ -134,7 +143,7 @@ const phoneHref = `tel:${phone.replace(/\s/g, '')}`;
         {settings?.contactButtonsEnabled !== false && (
           <a
             class="footer-whatsapp"
-            href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hello ${brandName}, I would like to plan a wedding setup in Ranchi.`)}`}
+            href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(`Hello ${brandName}, I would like to plan an event in Ranchi.`)}`}
             rel="noopener noreferrer"
             target="_blank"
           >

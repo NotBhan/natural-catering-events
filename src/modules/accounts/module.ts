@@ -65,7 +65,7 @@ export default defineModule({
 
           const user = await findUserById(result.userId);
           if (user) startSession(ctx.cookies, user.id, user.password_hash);
-          setSuccess(ctx.cookies, 'Your account is ready. Welcome to Event Point Ranchi!');
+          setSuccess(ctx.cookies, 'Your account is ready. Welcome to Natural Catering & Events!');
           return redirect(safeNext(getString(ctx.form, 'next') || nextParam, '/'));
         }
 
